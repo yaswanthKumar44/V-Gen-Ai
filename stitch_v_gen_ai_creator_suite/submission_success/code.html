@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>V-GEN AI - Feedback Received</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#8a919f",
+                      "secondary-fixed": "#eaddff",
+                      "on-secondary": "#3d0090",
+                      "on-primary-fixed-variant": "#004786",
+                      "primary-fixed": "#d4e3ff",
+                      "on-background": "#e4e1e9",
+                      "inverse-on-surface": "#303036",
+                      "surface-variant": "#35343a",
+                      "surface-tint": "#a5c8ff",
+                      "inverse-surface": "#e4e1e9",
+                      "surface-container-lowest": "#0e0e13",
+                      "tertiary-fixed": "#55fcd0",
+                      "tertiary": "#28dfb5",
+                      "tertiary-fixed-dim": "#28dfb5",
+                      "primary-fixed-dim": "#a5c8ff",
+                      "surface-container-highest": "#35343a",
+                      "on-tertiary-fixed": "#002118",
+                      "on-error-container": "#ffdad6",
+                      "surface-container-low": "#1b1b20",
+                      "on-surface-variant": "#c0c7d6",
+                      "on-tertiary-container": "#003025",
+                      "surface-container-high": "#2a292f",
+                      "on-secondary-container": "#d4c0ff",
+                      "inverse-primary": "#005faf",
+                      "surface-container": "#1f1f25",
+                      "secondary": "#d1bcff",
+                      "on-primary-fixed": "#001c3a",
+                      "on-primary": "#00315f",
+                      "secondary-container": "#6800ec",
+                      "primary-container": "#2792ff",
+                      "primary": "#a5c8ff",
+                      "on-surface": "#e4e1e9",
+                      "error": "#ffb4ab",
+                      "secondary-fixed-dim": "#d1bcff",
+                      "error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#00513f",
+                      "on-primary-container": "#002a53",
+                      "on-secondary-fixed": "#24005b",
+                      "surface-dim": "#131318",
+                      "tertiary-container": "#00a483",
+                      "background": "#131318",
+                      "on-secondary-fixed-variant": "#5700c8",
+                      "surface-bright": "#39383e",
+                      "outline-variant": "#404753",
+                      "on-tertiary": "#00382b",
+                      "surface": "#131318",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin": "20px",
+                      "base": "4px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "xl": "32px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "h1": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "h1": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "h2": [
+                              "18px",
+                              {
+                                      "lineHeight": "24px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom styles for specific gradient and glow effects not easily achievable with standard Tailwind utilities */
+        .bg-gradient-primary {
+            background-image: linear-gradient(135deg, #1E90FF 0%, #7B2FFF 100%);
+        }
+        .text-gradient-primary {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #1E90FF 0%, #7B2FFF 100%);
+        }
+        .glow-effect {
+            box-shadow: 0 0 40px rgba(30, 144, 255, 0.4), 0 0 80px rgba(123, 47, 255, 0.2);
+        }
+        .bg-particles {
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-[#0A0A0F] text-on-surface font-body-md h-screen flex flex-col overflow-hidden relative">
+<!-- Background Effect -->
+<div class="absolute inset-0 z-0 pointer-events-none bg-particles opacity-50"></div>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-[#1E90FF]/10 rounded-full blur-[100px] z-0 pointer-events-none"></div>
+<!-- Note: TopAppBar and BottomNavBar are suppressed as this is a linear/transactional success screen, following the 'Automatic Suppression' rule for 'Success/Confirmation splash screens'. -->
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center px-margin relative z-10 w-full max-w-md mx-auto">
+<!-- Success Icon Container -->
+<div class="relative mb-lg">
+<!-- Glow background -->
+<div class="absolute inset-0 bg-gradient-primary rounded-full blur-xl opacity-40 glow-effect"></div>
+<!-- Icon Surface -->
+<div class="relative w-32 h-32 rounded-full bg-surface-container border border-outline-variant/30 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-[64px] text-gradient-primary" style="font-variation-settings: 'FILL' 1;">
+                    check_circle
+                </span>
+</div>
+</div>
+<!-- Text Content -->
+<div class="text-center mb-xl">
+<h1 class="font-h1 text-h1 text-on-surface mb-sm tracking-tight">Feedback Received!</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[280px] mx-auto leading-relaxed">
+                Thank you for helping us improve V-GEN AI. Our team will review your submission shortly.
+            </p>
+</div>
+<!-- Action Buttons -->
+<div class="w-full space-y-md flex flex-col items-center">
+<!-- Primary Action -->
+<button class="w-full max-w-[320px] h-14 bg-gradient-primary rounded-[12px] font-label-sm text-label-sm text-white font-bold shadow-[0_0_20px_rgba(30,144,255,0.3)] hover:shadow-[0_0_30px_rgba(30,144,255,0.5)] transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">home</span>
+                Back to Home
+            </button>
+<!-- Secondary Action -->
+<button class="w-full max-w-[320px] h-12 rounded-[12px] font-label-sm text-label-sm text-primary hover:bg-white/5 transition-colors active:opacity-70 flex items-center justify-center">
+                Submit Another Response
+            </button>
+</div>
+</main>
+</body></html>

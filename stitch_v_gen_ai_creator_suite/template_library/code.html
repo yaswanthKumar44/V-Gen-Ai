@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V-GEN AI - Template Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#55fcd0",
+                    "on-secondary-container": "#d4c0ff",
+                    "on-primary": "#00315f",
+                    "on-primary-container": "#002a53",
+                    "inverse-primary": "#005faf",
+                    "on-surface-variant": "#c0c7d6",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#a5c8ff",
+                    "secondary-container": "#6800ec",
+                    "on-secondary-fixed": "#24005b",
+                    "secondary-fixed": "#eaddff",
+                    "background": "#131318",
+                    "inverse-on-surface": "#303036",
+                    "outline-variant": "#404753",
+                    "on-secondary-fixed-variant": "#5700c8",
+                    "secondary-fixed-dim": "#d1bcff",
+                    "surface": "#131318",
+                    "outline": "#8a919f",
+                    "on-tertiary-fixed-variant": "#00513f",
+                    "on-secondary": "#3d0090",
+                    "surface-container-highest": "#35343a",
+                    "tertiary-fixed-dim": "#28dfb5",
+                    "surface-container": "#1f1f25",
+                    "secondary": "#d1bcff",
+                    "on-error": "#690005",
+                    "tertiary": "#28dfb5",
+                    "surface-container-high": "#2a292f",
+                    "on-tertiary-fixed": "#002118",
+                    "surface-dim": "#131318",
+                    "on-surface": "#e4e1e9",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e4e1e9",
+                    "surface-container-lowest": "#0e0e13",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "on-primary-fixed": "#001c3a",
+                    "primary-container": "#2792ff",
+                    "surface-container-low": "#1b1b20",
+                    "primary": "#a5c8ff",
+                    "surface-variant": "#35343a",
+                    "surface-bright": "#39383e",
+                    "tertiary-container": "#00a483",
+                    "on-tertiary-container": "#003025",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#d4e3ff",
+                    "on-primary-fixed-variant": "#004786",
+                    "on-tertiary": "#00382b",
+                    "inverse-surface": "#e4e1e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "margin": "20px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "h2": [
+                            "Inter"
+                    ],
+                    "h1": [
+                            "Inter"
+                    ],
+                    "label-sm": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "h2": [
+                            "18px",
+                            {
+                                    "lineHeight": "24px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "h1": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0em",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0F;
+        }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .ai-glow {
+            box-shadow: 0 0 12px rgba(30, 144, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen pb-24 md:pb-0 md:pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10 shadow-none">
+<button class="text-slate-300 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">V-GEN AI</div>
+<button class="text-slate-300 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[72px] md:pt-0 px-margin max-w-7xl mx-auto">
+<!-- Search & Filters -->
+<section class="mb-lg pt-lg">
+<div class="relative mb-md">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-[#1A1A2E] text-on-surface placeholder:text-outline rounded-xl py-sm pl-xl pr-sm border border-transparent focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-md text-body-md transition-all outline-none" placeholder="Search templates..." type="text"/>
+</div>
+<div class="flex gap-sm overflow-x-auto pb-sm no-scrollbar whitespace-nowrap">
+<button class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm ai-glow">All</button>
+<button class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-variant transition-colors">Trending</button>
+<button class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-variant transition-colors">Wedding</button>
+<button class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-variant transition-colors">Business</button>
+<button class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-variant transition-colors">Creator</button>
+<button class="px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm border border-outline-variant hover:bg-surface-variant transition-colors">Student</button>
+</div>
+</section>
+<!-- Template Grid -->
+<section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-[#1E90FF] transition-colors duration-300">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img alt="Template Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A futuristic video editing timeline interface with cinematic glitch effects. Bright neon pink and cyan artifacts slice across a dark, high-contrast background. The aesthetic is cybernetic and energetic, fitting a 'Deep Futuristic Dark' theme. Subtle translucent data overlays add depth to the composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxD8BkQ2pqVW7dchj17OOk6_EP6pAZfvvqJkHd9wvPjUFUKhjtwkiVShNhScGExGKIdkjaRcXUPTM7fM19ZciYjAD31WYbBpqjyOI2OP24lC3vlnuyWTurEY_QiUtRZrGNn70gv39CvFrnilUMvdLyPdC49-hO-UfNV-yxCJPj0Gerc8qN64po7N8G2uGkNqiclHbEXJvHcLrDWofY9CEn9hwhUacNzHAsQP80xsBEQUxhkPPGAeFpOvdpatl14nTILEMPMq4c58BS"/>
+<div class="absolute top-sm left-sm bg-[#0A0A0F]/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-[#ffb4ab] border border-[#ffb4ab]/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">local_fire_department</span> Trending
+                    </div>
+</div>
+<div class="p-sm flex flex-col gap-xs flex-grow justify-between bg-[#16213E]">
+<div>
+<h3 class="font-h2 text-h2 text-on-surface truncate">Cinematic Glitch</h3>
+<p class="font-body-md text-body-md text-tertiary-fixed text-[11px] font-semibold mt-1">Viral Score: 98%</p>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm font-bold ai-glow active:scale-95 transition-transform">Use Template</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-[#1E90FF] transition-colors duration-300">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img alt="Template Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxurious wedding cinematic scene in a softly lit, elegant hall. Golden hour lighting creates a warm, romantic glow against the deep dark background. Floating particles and subtle lens flares enhance the magical, high-end production quality. The style is sophisticated and polished, integrating seamlessly with a dark UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9GOIpm48qlHqTGNNvC8MbohFileTT567Rln9ttMfiPr5_9pxATKRWLfncqzyHfv4FiYw_wIe1OQtlh3Mnican4kTCbOI0ar-2Bxtt8fDx3mmU4S2PRtMRL9iac_Hhn7xiTPx5qb8xf_6eXtfP6urUNr8jWlu5QPLWw1jf4Y84Ai6uiB50JXer4mXG8G9BO2mezyRZRiWG3mWfvHrqwKpV2ztC__JJh3kE4zK6AYiqG4rYXiC1QVmSxz29LtM_j_CpSLC-LIWON90-"/>
+<div class="absolute top-sm left-sm bg-[#0A0A0F]/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-bold text-[#ffb4ab] border border-[#ffb4ab]/30 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">local_fire_department</span> Trending
+                    </div>
+</div>
+<div class="p-sm flex flex-col gap-xs flex-grow justify-between bg-[#16213E]">
+<div>
+<h3 class="font-h2 text-h2 text-on-surface truncate">Royal Wedding</h3>
+<p class="font-body-md text-body-md text-tertiary-fixed text-[11px] font-semibold mt-1">Viral Score: 92%</p>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm font-bold ai-glow active:scale-95 transition-transform">Use Template</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-[#1E90FF] transition-colors duration-300">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img alt="Template Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek corporate presentation visual featuring floating 3D charts and data nodes. The color palette utilizes deep navy blue and vibrant electric blue highlights. The background is a dark, abstract grid pattern implying artificial intelligence and data processing. The overall feel is modern, professional, and highly technological." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7EgMG717pgyG8VRC5UDRbipE195KQqgYO8J-66H4vHSKOOw-Bu1WRx8Jc41vSFBMuzYmurCAzExfCX9Rewn7sTkS6HWhGFLQ7eAHK5y5TvBs8EESExAT-g4z7GMnKPnbTKgLoOYK6rrRTB8R6iJLea1fj1EYmqAUlz8UZbvERbPyIZRC4lvs7j0qWzomnfw5lc-2iOLCMu29k5T6kQZq7g1npOk5eyMvaXz0YEdvLF2_MNx_Icsdu-Bbyf4rIDuX29tQ-_7ny4vMC"/>
+</div>
+<div class="p-sm flex flex-col gap-xs flex-grow justify-between bg-[#16213E]">
+<div>
+<h3 class="font-h2 text-h2 text-on-surface truncate">Data Driven</h3>
+<p class="font-body-md text-body-md text-tertiary-fixed text-[11px] font-semibold mt-1">Viral Score: 87%</p>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm font-bold ai-glow active:scale-95 transition-transform">Use Template</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel rounded-xl overflow-hidden flex flex-col group hover:border-[#1E90FF] transition-colors duration-300">
+<div class="relative aspect-[4/5] overflow-hidden">
+<img alt="Template Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A dynamic social media creator layout with bold, kinetic typography and vibrant gradient shapes. Deep purple and neon green elements contrast sharply against a stark black void. The design feels fast-paced, trendy, and designed for maximum engagement on mobile platforms. Subtle motion blurs suggest high-energy video transitions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMVNcp2eg5w7r8yB5CLFuCEbrGR6eerOVF_GI1WNcFGKdEANzHjI5L7KcPAQwu0216ZclSfMmWyIlR1UyTZFp-pU8qA4PoycB81V9vj2agAYe5NEQlkv9N_HlRm3bg4ijotz917f_cK4aqi23bZc-qj2BuoeRyMQp8Yv29knkYXkP6X7LJorsXF9FDZqx-SP8F6ni9mQhHSVdVJXht82Ha2G5jGyWqvqTe33bDcU-rxuab8kDOsMDKys8u_W5nOTSprKRW-B5tRzAM"/>
+</div>
+<div class="p-sm flex flex-col gap-xs flex-grow justify-between bg-[#16213E]">
+<div>
+<h3 class="font-h2 text-h2 text-on-surface truncate">Vlog Kinetic</h3>
+<p class="font-body-md text-body-md text-tertiary-fixed text-[11px] font-semibold mt-1">Viral Score: 84%</p>
+</div>
+<button class="w-full mt-2 py-2 rounded-lg bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm font-bold ai-glow active:scale-95 transition-transform">Use Template</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-slate-950/80 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(30,144,255,0.15)] md:hidden">
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-blue-400 after:content-[''] after:w-1 after:h-1 after:bg-blue-400 after:rounded-full after:mt-1 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Templates</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-1">add_circle</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Create</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-1">mic</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Podcast</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V-GEN AI - Subject Segmentation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#55fcd0",
+                    "on-secondary-container": "#d4c0ff",
+                    "on-primary": "#00315f",
+                    "on-primary-container": "#002a53",
+                    "inverse-primary": "#005faf",
+                    "on-surface-variant": "#c0c7d6",
+                    "error": "#ffb4ab",
+                    "surface-tint": "#a5c8ff",
+                    "secondary-container": "#6800ec",
+                    "on-secondary-fixed": "#24005b",
+                    "secondary-fixed": "#eaddff",
+                    "background": "#131318",
+                    "inverse-on-surface": "#303036",
+                    "outline-variant": "#404753",
+                    "on-secondary-fixed-variant": "#5700c8",
+                    "secondary-fixed-dim": "#d1bcff",
+                    "surface": "#131318",
+                    "outline": "#8a919f",
+                    "on-tertiary-fixed-variant": "#00513f",
+                    "on-secondary": "#3d0090",
+                    "surface-container-highest": "#35343a",
+                    "tertiary-fixed-dim": "#28dfb5",
+                    "surface-container": "#1f1f25",
+                    "secondary": "#d1bcff",
+                    "on-error": "#690005",
+                    "tertiary": "#28dfb5",
+                    "surface-container-high": "#2a292f",
+                    "on-tertiary-fixed": "#002118",
+                    "surface-dim": "#131318",
+                    "on-surface": "#e4e1e9",
+                    "on-error-container": "#ffdad6",
+                    "on-background": "#e4e1e9",
+                    "surface-container-lowest": "#0e0e13",
+                    "primary-fixed-dim": "#a5c8ff",
+                    "on-primary-fixed": "#001c3a",
+                    "primary-container": "#2792ff",
+                    "surface-container-low": "#1b1b20",
+                    "primary": "#a5c8ff",
+                    "surface-variant": "#35343a",
+                    "surface-bright": "#39383e",
+                    "tertiary-container": "#00a483",
+                    "on-tertiary-container": "#003025",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#d4e3ff",
+                    "on-primary-fixed-variant": "#004786",
+                    "on-tertiary": "#00382b",
+                    "inverse-surface": "#e4e1e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "margin": "20px",
+                    "lg": "24px",
+                    "sm": "8px",
+                    "gutter": "16px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "safe": "env(safe-area-inset-bottom)"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10">
+<button class="text-blue-500 dark:text-blue-400 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-inter font-semibold text-lg text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+            V-GEN AI
+        </div>
+<button class="text-blue-500 dark:text-blue-400 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 pt-[80px] pb-[100px] px-margin flex flex-col gap-lg overflow-y-auto">
+<!-- Header -->
+<div class="flex items-center justify-between mt-sm">
+<h1 class="font-h1 text-h1 text-on-surface">Subject Segmentation</h1>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-outline-variant rounded-md text-primary flex items-center gap-1 shadow-[0_0_8px_rgba(165,200,255,0.1)]">
+<span class="material-symbols-outlined text-[14px]">memory</span>
+                AI Active
+            </span>
+</div>
+<!-- Split View Canvas -->
+<div class="rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest grid grid-cols-2 h-[340px] shadow-[0_4px_24px_rgba(0,0,0,0.5)] relative">
+<!-- Left: Original -->
+<div class="relative w-full h-full border-r border-outline-variant">
+<div class="absolute top-sm left-sm bg-surface-container-highest/90 backdrop-blur-md rounded px-2 py-1 z-10 border border-outline-variant/50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Original</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A photograph of a person sitting in a highly cluttered, messy living room. The room has various items scattered around, warm ambient lighting mixed with dark shadowed corners, creating a complex background typical of a casual home recording setup. The visual style fits a realistic, slightly unkempt creator space within a deep futuristic dark UI context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTaql0W2U7ern0HAQ-9SUO9aixsqBK4Wn8TyOAfe1Xa-ZR3hCYRGfyRLLSI32g0XUf11ib_J__nQoomNR88QlNHMmXychgYkmpdsWxy8XFedHOIXWQgebB05ai6xPEZeuZsVvK-v-RN7NPNWcKBRgjadgxY04BbjOYFcX_n_afAlsva0wcimkgE5o9aLDqoburA1vuqWaTOfhf9C8Lj7AAAt08QnDtVCd50HDJZ90Pi9pSn_t_HNbfvrR5NcETNJIbE8UHz5URRs4-"/>
+</div>
+<!-- Right: Segmented / Black BG -->
+<div class="relative w-full h-full bg-black flex items-center justify-center overflow-hidden">
+<div class="absolute top-sm right-sm bg-surface-container-highest/90 backdrop-blur-md rounded px-2 py-1 z-10 border border-primary/30">
+<span class="font-label-sm text-label-sm text-primary">Preview</span>
+</div>
+<img class="w-full h-full object-cover object-top filter contrast-125 brightness-110 sepia-[.2] hue-rotate-[-10deg]" data-alt="A clean, perfectly isolated cutout of a person's head and shoulders against a pure, deep black void. The subject is well-lit with crisp edges, demonstrating high-quality AI masking. The aesthetic is stark, futuristic, and highly professional, emphasizing the isolation capabilities of the software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP3GvIihG-yFtHVMBepIT_p3I2o88UVK-aQd1VF6m3fyxnqoIMc1akbBtPMUAB0dgojeA0ps5ZwfQZvgvIhEOppFyV4kN7Q9hGLQOJpCR1z2CI0HjtnaWsfXPw-nUn2cf7KjHM_NcpKoa7K3zkUPLaClAVp7c5VKSSxRXTBJyJ_rSig-7pFzcAt4t1RXD1SfO8iqrzgL6d5PtZWC3JS4ErrztTGvbceVXfjyX6DBe47yfAdqywBJrXPo1PCLGD0CZ_ZvlIDVRftawf" style="mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);"/>
+<!-- Static Processing Scanline Representation -->
+<div class="absolute top-1/2 left-0 w-full h-[2px] bg-primary shadow-[0_0_20px_4px_rgba(165,200,255,0.6)] z-20 flex justify-center">
+<div class="w-1/2 h-full bg-white blur-[1px]"></div>
+</div>
+<div class="absolute top-1/2 left-0 w-full h-[30px] bg-gradient-to-b from-primary/20 to-transparent -translate-y-full z-10"></div>
+</div>
+<!-- Center Divider Badge -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center z-30 shadow-lg">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">compare</span>
+</div>
+</div>
+<!-- Controls Panel (Glassmorphism) -->
+<div class="bg-surface-container-low/80 backdrop-blur-lg rounded-xl border border-outline-variant p-md flex flex-col gap-lg shadow-inner shadow-white/5">
+<!-- Segmentation Quality Toggle -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<span class="font-h2 text-h2 text-on-surface">Segmentation Quality</span>
+<span class="material-symbols-outlined text-[18px] text-outline">info</span>
+</div>
+<div class="flex bg-surface-container-lowest rounded-lg p-1 border border-outline-variant/50">
+<button class="flex-1 py-2 text-center rounded-md font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container transition-colors">
+                        Standard
+                    </button>
+<button class="flex-1 py-2 text-center rounded-md font-label-sm text-label-sm bg-surface-container-high border border-outline-variant text-on-surface shadow-sm flex items-center justify-center gap-2 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10 opacity-50"></div>
+<span class="relative z-10">High Quality</span>
+<span class="relative z-10 text-[9px] bg-gradient-to-r from-secondary-container to-primary-container text-on-primary-container px-1.5 py-0.5 rounded font-bold uppercase tracking-wider shadow-[0_0_8px_rgba(104,0,236,0.5)]">
+                            Pro
+                        </span>
+</button>
+</div>
+</div>
+<!-- Edge Refinement Slider -->
+<div class="flex flex-col gap-sm pt-sm border-t border-outline-variant/30">
+<div class="flex justify-between items-center">
+<span class="font-h2 text-h2 text-on-surface">Edge Refinement</span>
+<span class="font-label-sm text-label-sm text-primary bg-primary/10 px-2 py-0.5 rounded border border-primary/20">Smooth</span>
+</div>
+<div class="relative h-8 flex items-center mt-xs">
+<!-- Track -->
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden border border-outline-variant/30">
+<!-- Fill -->
+<div class="h-full bg-gradient-to-r from-primary-container to-primary w-[80%] shadow-[0_0_10px_rgba(165,200,255,0.5)]"></div>
+</div>
+<!-- Thumb -->
+<div class="absolute left-[80%] -ml-4 w-8 h-8 rounded-full bg-surface border border-outline flex items-center justify-center shadow-[0_0_15px_rgba(165,200,255,0.4)] cursor-pointer">
+<div class="w-3 h-3 rounded-full bg-primary shadow-[inset_0_0_4px_rgba(255,255,255,0.8)]"></div>
+</div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-outline px-1 mt-xs">
+<span>Rough</span>
+<span>Ultra Smooth</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Fixed) -->
+<div class="fixed bottom-0 w-full z-40 bg-surface/90 backdrop-blur-xl border-t border-outline-variant px-margin py-md pb-safe">
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-primary-container to-secondary-container text-white font-h2 text-h2 shadow-[0_0_20px_rgba(104,0,236,0.2)] hover:shadow-[0_0_25px_rgba(104,0,236,0.4)] transition-shadow flex items-center justify-center gap-2 border border-white/10 relative overflow-hidden">
+<div class="absolute inset-0 bg-white/5 opacity-0 hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_to_queue</span>
+            Apply to Timeline
+        </button>
+</div>
+</body></html>

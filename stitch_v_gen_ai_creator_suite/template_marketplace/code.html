@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V-GEN AI - Template Marketplace</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#131318",
+                        "surface-dim": "#131318",
+                        "outline-variant": "#404753",
+                        "tertiary-container": "#00a483",
+                        "secondary": "#d1bcff",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0e0e13",
+                        "secondary-container": "#6800ec",
+                        "background": "#131318",
+                        "on-primary-fixed": "#001c3a",
+                        "inverse-surface": "#e4e1e9",
+                        "on-tertiary": "#00382b",
+                        "surface-container-low": "#1b1b20",
+                        "on-secondary-fixed": "#24005b",
+                        "inverse-primary": "#005faf",
+                        "surface-variant": "#35343a",
+                        "primary": "#a5c8ff",
+                        "surface-bright": "#39383e",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "on-secondary-container": "#d4c0ff",
+                        "tertiary": "#28dfb5",
+                        "surface-container-highest": "#35343a",
+                        "surface-container-high": "#2a292f",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-surface": "#e4e1e9",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-tint": "#a5c8ff",
+                        "surface-container": "#1f1f25",
+                        "secondary-fixed": "#eaddff",
+                        "inverse-on-surface": "#303036",
+                        "primary-container": "#2792ff",
+                        "on-primary-container": "#002a53",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#d4e3ff",
+                        "on-secondary": "#3d0090",
+                        "outline": "#8a919f",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-tertiary-container": "#003025",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-background": "#e4e1e9",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "on-surface-variant": "#c0c7d6",
+                        "on-primary": "#00315f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "margin": "20px",
+                        "xl": "32px",
+                        "gutter": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "h2": ["Inter", "sans-serif"],
+                        "h1": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "h2": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base typography setup for Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        /* Glassmorphism utilities */
+        .glass-card {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glowing-border:hover {
+            border-image: linear-gradient(to right, #1E90FF, #7B2FFF) 1;
+            box-shadow: 0 0 15px rgba(30, 144, 255, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10 flat no-shadows">
+<button class="text-blue-500 dark:text-blue-400 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="font-inter font-semibold text-lg text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+            V-GEN AI
+        </div>
+<button class="text-blue-500 dark:text-blue-400 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[80px] pb-[100px] px-margin max-w-4xl mx-auto flex flex-col gap-lg">
+<!-- Page Header -->
+<div class="flex items-center gap-sm pt-sm">
+<span class="material-symbols-outlined text-primary-container font-h1 text-h1">storefront</span>
+<h1 class="font-h1 text-h1 text-on-surface">Template Marketplace</h1>
+</div>
+<!-- Segmented Control Tabs -->
+<div class="bg-surface-container-high rounded-full p-1 flex items-center justify-between shadow-inner">
+<button class="flex-1 bg-primary-container text-on-primary-container rounded-full py-2 px-4 font-label-sm text-label-sm text-center transition-all shadow-[0_0_12px_rgba(30,144,255,0.3)]">
+                My Templates
+            </button>
+<button class="flex-1 text-on-surface-variant hover:text-on-surface rounded-full py-2 px-4 font-label-sm text-label-sm text-center transition-all">
+                Browse
+            </button>
+</div>
+<!-- Earnings Dashboard (Bento Style) -->
+<section class="glass-card rounded-xl p-md flex flex-row items-center justify-between gap-md relative overflow-hidden">
+<!-- Decorative Glow -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/20 blur-[40px] rounded-full pointer-events-none"></div>
+<div class="flex flex-col gap-xs flex-1 border-r border-outline-variant/30 pr-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_balance_wallet</span> Total Earned
+                </span>
+<span class="font-h2 text-h2 text-primary-fixed">₹2,340</span>
+</div>
+<div class="flex flex-col gap-xs flex-1 border-r border-outline-variant/30 px-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">inventory_2</span> Sold
+                </span>
+<span class="font-h2 text-h2 text-on-surface">47</span>
+</div>
+<div class="flex flex-col gap-xs flex-1 pl-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">star</span> Rating
+                </span>
+<span class="font-h2 text-h2 text-on-surface">4.8</span>
+</div>
+</section>
+<!-- Upload Action Area -->
+<button class="w-full bg-surface-container-low border-2 border-dashed border-outline-variant rounded-xl p-lg flex flex-col items-center justify-center gap-sm hover:border-primary-container hover:bg-surface-container transition-all group active:scale-[0.98]">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container/20 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-primary">upload_file</span>
+</div>
+<span class="font-h2 text-h2 text-on-surface group-hover:text-primary-fixed transition-colors">Upload Your Template</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Drag and drop or browse files</span>
+</button>
+<!-- Listed Templates Grid -->
+<section class="flex flex-col gap-md">
+<h2 class="font-h2 text-h2 text-on-surface-variant px-xs">Listed Templates</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Template Card 1 -->
+<div class="bg-surface-container rounded-xl overflow-hidden border border-white/5 glowing-border transition-all flex flex-col">
+<div class="relative w-full aspect-video bg-surface-bright">
+<img alt="Template Preview" class="w-full h-full object-cover" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, deep dark futuristic gallery space. The room is illuminated by subtle neon blue and violet lighting that creates a modern, high-tech aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant electric blue. The mood is serene yet technologically advanced, showcasing a high-quality AI generated scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLHyhwTL0GsdkBmzW9rTvInkhmVrrIo-zBAcKbspa2_B67deZq8UDwB-I0mI6Ss6fwqZIHPnSobilLrGQJWXf8ILGBLCnAXRX2Abeh81E0XxfCGfsXjpkjSp3uOGAWetI2snLZdCcGXSv7UgzyUtcDhkLmBenGTEoVgWDukcKp6wUYIfEKrZmVW5IGroaCdsY5HrHWCi6BIHTVr0tJgaLAfEWtKOn4OEmaZLp-E5GVTRvtWbRTeugCBV6pK8GH3bmi83IwItHndc0K"/>
+<div class="absolute top-2 right-2 bg-surface/80 backdrop-blur-sm rounded-full px-2 py-1 flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">download</span>
+<span class="font-label-sm text-label-sm text-on-surface">124</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<h3 class="font-h2 text-h2 text-on-surface">Neon Abstract Flow</h3>
+<span class="font-h2 text-h2 text-tertiary">₹99</span>
+</div>
+<div class="flex gap-sm mt-xs">
+<button class="flex-1 border border-outline text-on-surface rounded-lg py-2 font-label-sm text-label-sm hover:bg-surface-bright transition-colors">
+                                Set Price
+                            </button>
+<button class="flex-1 bg-primary-container text-on-primary-container rounded-lg py-2 font-label-sm text-label-sm hover:opacity-90 transition-opacity shadow-[0_0_15px_rgba(30,144,255,0.2)]">
+                                Publish
+                            </button>
+</div>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="bg-surface-container rounded-xl overflow-hidden border border-white/5 glowing-border transition-all flex flex-col">
+<div class="relative w-full aspect-video bg-surface-bright">
+<img alt="Template Preview" class="w-full h-full object-cover" data-alt="A highly detailed 3D rendering of a futuristic corporate dashboard floating in a dark void. The interface elements are constructed from translucent glass-like materials, emitting a soft inner glow. The color scheme is dominated by deep navy blues and highlighted with sharp, luminous violet and cyan data visualizations. The overall style is corporate modern meets cyberpunk, conveying advanced analytics capability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdv3yOxj4x3pYkk0RfjhAFU52R7prTkkOszYlhWWHLU81zk7cASTvQEsDRd2lIY67aU8BOz6FVAcz62P5GfhKwJnRuCax9XpgXhKaDHn5va-MBVcG0sWpfWbU_w5RD4kew9aJIUN1hOx1-M05Z8K_d1o9YqLfD4Yknpl7fWzXDPqF5jDHOH5lGHYv5WYsp82Um-QH6Xht2CwmmC6n80GVKSyR1b2epskzW2MeNsWpRb-GUI-xN6xPR9Dhy-u3riwuNbFP0tQ_z3_cW"/>
+<div class="absolute top-2 right-2 bg-surface/80 backdrop-blur-sm rounded-full px-2 py-1 flex items-center gap-1 border border-white/10">
+<span class="material-symbols-outlined text-[12px] text-on-surface-variant">download</span>
+<span class="font-label-sm text-label-sm text-on-surface">32</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<h3 class="font-h2 text-h2 text-on-surface">Holo Dashboard UI</h3>
+<span class="font-h2 text-h2 text-tertiary">₹49</span>
+</div>
+<div class="flex gap-sm mt-xs">
+<button class="flex-1 border border-outline text-on-surface rounded-lg py-2 font-label-sm text-label-sm hover:bg-surface-bright transition-colors">
+                                Set Price
+                            </button>
+<button class="flex-1 bg-surface-variant text-on-surface-variant rounded-lg py-2 font-label-sm text-label-sm hover:opacity-90 transition-opacity">
+                                Unpublish
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-slate-950/80 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(30,144,255,0.15)] md:hidden">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Home</span>
+</a>
+<!-- Templates (Active) -->
+<a class="flex flex-col items-center justify-center text-blue-400 after:content-[''] after:w-1 after:h-1 after:bg-blue-400 after:rounded-full after:mt-1 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Templates</span>
+</a>
+<!-- Create (FAB embedded) -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<div class="bg-gradient-to-tr from-[#1E90FF] to-[#7B2FFF] text-white rounded-full p-2 mb-1 shadow-[0_0_15px_rgba(30,144,255,0.4)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+<span class="font-inter text-[10px] font-medium tracking-wide">Create</span>
+</a>
+<!-- Podcast -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">mic</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Podcast</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V-GEN AI - Podcast Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-effect {
+            box-shadow: 0 0 12px 0 rgba(30, 144, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-20 pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10 hidden md:flex">
+<button class="text-slate-300 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-inter font-semibold text-lg text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">V-GEN AI</h1>
+<button class="text-slate-300 hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Mobile Top Header (Since TopAppBar is hidden on mobile per prompt instruction implies we might still need a header, but I will stick to the exact prompt instructions for screen content) -->
+<div class="px-margin pt-sm pb-md flex items-center justify-between md:hidden mt-4">
+<h1 class="font-h1 text-h1 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">🎙️ Podcast Studio</h1>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow px-margin space-y-lg max-w-4xl mx-auto w-full">
+<!-- Profile Pills -->
+<section>
+<div class="flex overflow-x-auto gap-sm pb-sm no-scrollbar">
+<button class="px-md py-sm rounded-full glass-panel text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">Teacher</button>
+<button class="px-md py-sm rounded-full bg-primary/20 border border-primary text-primary font-label-sm text-label-sm whitespace-nowrap glow-effect">Creator</button>
+<button class="px-md py-sm rounded-full glass-panel text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">Student</button>
+<button class="px-md py-sm rounded-full glass-panel text-on-surface-variant font-label-sm text-label-sm whitespace-nowrap">Business</button>
+</div>
+</section>
+<!-- Record Panel -->
+<section class="glass-panel rounded-xl p-lg flex flex-col items-center space-y-lg relative overflow-hidden">
+<!-- Simulated Waveform Background -->
+<div class="absolute inset-0 opacity-20 pointer-events-none flex items-center justify-center">
+<div class="w-full h-24 bg-gradient-to-r from-transparent via-primary to-transparent blur-md"></div>
+</div>
+<div class="z-10 text-center">
+<span class="font-h2 text-h2 text-on-surface block mb-sm">Recording in Progress</span>
+<span class="font-h1 text-h1 text-primary tracking-widest block">12:34 <span class="text-on-surface-variant text-body-md font-body-md tracking-normal">/ 60:00</span></span>
+</div>
+<!-- Waveform Animation Placeholder (Static for HTML) -->
+<div class="flex items-end space-x-1 h-16 z-10 w-full max-w-xs justify-center">
+<div class="w-2 bg-primary/40 rounded-full h-1/4"></div>
+<div class="w-2 bg-primary/60 rounded-full h-1/2"></div>
+<div class="w-2 bg-primary rounded-full h-3/4"></div>
+<div class="w-2 bg-primary rounded-full h-full"></div>
+<div class="w-2 bg-primary rounded-full h-3/4"></div>
+<div class="w-2 bg-primary/60 rounded-full h-1/2"></div>
+<div class="w-2 bg-primary/40 rounded-full h-1/4"></div>
+</div>
+<!-- Controls -->
+<div class="flex items-center justify-center space-x-xl z-10">
+<button class="text-on-surface-variant hover:text-on-surface p-2 transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="fast_rewind">fast_rewind</span>
+</button>
+<button class="w-20 h-20 bg-error rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(255,180,171,0.5)] border-4 border-surface-container transition-transform active:scale-95">
+<div class="w-8 h-8 bg-surface-container rounded-sm"></div> <!-- Stop icon visual -->
+</button>
+<button class="text-on-surface-variant hover:text-on-surface p-2 transition-colors">
+<span class="material-symbols-outlined text-4xl" data-icon="fast_forward">fast_forward</span>
+</button>
+</div>
+</section>
+<!-- Tools Bento Grid -->
+<section class="grid grid-cols-2 gap-gutter">
+<button class="glass-panel rounded-xl p-md flex flex-col items-center justify-center gap-sm aspect-square hover:border-primary/50 transition-colors group">
+<span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors" data-icon="noise_aware">noise_aware</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface">Noise Remove</span>
+</button>
+<button class="glass-panel rounded-xl p-md flex flex-col items-center justify-center gap-sm aspect-square hover:border-primary/50 transition-colors group">
+<span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors" data-icon="graphic_eq">graphic_eq</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface">Normalize Volume</span>
+</button>
+<button class="glass-panel rounded-xl p-md flex flex-col items-center justify-center gap-sm aspect-square hover:border-primary/50 transition-colors group">
+<span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors" data-icon="queue_music">queue_music</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface">Add Intro Music</span>
+</button>
+<button class="glass-panel rounded-xl p-md flex flex-col items-center justify-center gap-sm aspect-square hover:border-primary/50 transition-colors group">
+<span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors" data-icon="movie">movie</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface">Export as Video</span>
+</button>
+</section>
+<!-- Recent Episodes List -->
+<section class="space-y-md">
+<h2 class="font-h2 text-h2 text-on-surface">Recent Episodes</h2>
+<div class="space-y-sm">
+<!-- Episode 1 -->
+<div class="glass-panel rounded-lg p-md flex items-center justify-between">
+<div class="flex items-center space-x-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="podcasts">podcasts</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">The Future of AI Design</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">45:20 • Oct 12, 2023</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Episode 2 -->
+<div class="glass-panel rounded-lg p-md flex items-center justify-between">
+<div class="flex items-center space-x-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="podcasts">podcasts</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Creator Economy Tips</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">32:15 • Oct 05, 2023</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+<!-- Episode 3 -->
+<div class="glass-panel rounded-lg p-md flex items-center justify-between">
+<div class="flex items-center space-x-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="podcasts">podcasts</span>
+</div>
+<div>
+<h3 class="font-body-md text-body-md font-semibold text-on-surface">Student Life Hacks</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">28:40 • Sep 28, 2023</p>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-slate-950/80 backdrop-blur-xl border-t border-white/10 md:hidden">
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Templates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-400 after:content-[''] after:w-1 after:h-1 after:bg-blue-400 after:rounded-full after:mt-1 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="mic" data-weight="fill" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Podcast</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

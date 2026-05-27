@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI Virtual Production</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    fontFamily: {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "h2": ["18px", { lineHeight: "24px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "h1": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(19, 19, 24, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-button {
+            box-shadow: 0 0 20px rgba(39, 146, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md h-screen w-full overflow-hidden flex flex-col relative selection:bg-primary-container selection:text-white">
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10">
+<button aria-label="Go back" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors text-on-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back_ios_new</span>
+</button>
+<h1 class="font-h2 text-h2 text-on-surface">AI Virtual Production</h1>
+<div class="flex items-center justify-center">
+<span class="bg-gradient-to-r from-blue-500 to-purple-500 text-white font-label-sm text-[10px] font-bold px-2 py-1 rounded tracking-widest uppercase">PRO</span>
+</div>
+</header>
+<main class="flex-1 w-full relative">
+<div class="absolute inset-0 z-0 h-[574px]">
+<img class="w-full h-full object-cover object-center" data-alt="A highly cinematic, ultra-realistic portrait of an elegant person standing in a grand, opulent royal wedding palace. The scene is bathed in spectacular warm golden hour lighting that streams through large stained glass windows, creating long, dramatic shadows across the marble floor. The background features intricate architectural details, glowing crystal chandeliers, and lavish floral arrangements in deep reds and whites. The mood is magical, premium, and highly polished, adhering strictly to a high-end commercial dark UI aesthetic with profound blacks and radiant warm highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXwrWKE8Bm3e5VOu7XtiIjx8VJFl4k-KuNtUVYz61nOz5znFFmFABTs58E5F-ErIEv2ZbU1wydOAVfTKPo1TrORiu5R0yl8BcCqqtd3HexqbPe7OdIvAzsPgkJuOhpnXQae1rvz02s0-lkImekWfdjtnnuRw99rL5aLbGLbd5MhsuTYqdBnDlxKK4tIiVr322G047VNqURpItnecAvymD0bP7r3fN7KR3F8epMB4ImDTQZ1NUlYJ03xqcstZuQKxdHNMX2TaBj7ybs"/>
+<div class="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background"></div>
+</div>
+<div class="absolute left-4 top-32 z-10 flex flex-col gap-3">
+<button class="flex items-center gap-2 bg-primary-container/20 border border-primary-container/50 text-primary-fixed backdrop-blur-xl px-4 py-3 rounded-xl font-label-sm text-label-sm transition-all shadow-[0_0_15px_rgba(39,146,255,0.2)]">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+                Wedding
+            </button>
+<button class="flex items-center gap-2 bg-surface-container/40 border border-white/5 text-on-surface-variant backdrop-blur-xl px-4 py-3 rounded-xl font-label-sm text-label-sm hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">camera</span>
+                Studio
+            </button>
+<button class="flex items-center gap-2 bg-surface-container/40 border border-white/5 text-on-surface-variant backdrop-blur-xl px-4 py-3 rounded-xl font-label-sm text-label-sm hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">flight</span>
+                Travel
+            </button>
+<button class="flex items-center gap-2 bg-surface-container/40 border border-white/5 text-on-surface-variant backdrop-blur-xl px-4 py-3 rounded-xl font-label-sm text-label-sm hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">business_center</span>
+                Office
+            </button>
+<button class="flex items-center gap-2 bg-surface-container/40 border border-white/5 text-on-surface-variant backdrop-blur-xl px-4 py-3 rounded-xl font-label-sm text-label-sm hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-[18px]">park</span>
+                Nature
+            </button>
+</div>
+<div class="absolute bottom-0 w-full h-auto min-h-[353px] bg-slate-950/90 backdrop-blur-2xl border-t border-white/10 rounded-t-[32px] p-6 z-20 flex flex-col shadow-[0_-10px_40px_rgba(0,0,0,0.5)]" style="background-color: #0A0A0F; backdrop-filter: blur(40px);"><!-- Handle -->
+<div class="w-12 h-1 bg-surface-variant/50 rounded-full mx-auto mb-4"></div>
+<!-- Timeline Toolbar -->
+<div class="flex items-center gap-4 mb-4 overflow-x-auto pb-2 no-scrollbar border-b border-white/5">
+<button class="flex flex-col items-center gap-1 min-w-[56px]">
+<span class="material-symbols-outlined text-[20px] text-primary">content_cut</span>
+<span class="text-[10px] text-on-surface-variant">Split</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[56px]">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">speed</span>
+<span class="text-[10px] text-on-surface-variant">Speed</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[56px]">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">volume_up</span>
+<span class="text-[10px] text-on-surface-variant">Volume</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[56px]">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">auto_fix_high</span>
+<span class="text-[10px] text-on-surface-variant">Filters</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[56px]">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">animation</span>
+<span class="text-[10px] text-on-surface-variant">Anim</span>
+</button>
+</div>
+<!-- Timeline Area -->
+<div class="relative flex-1 min-h-[180px] bg-[#0A0A0F]/50 rounded-xl overflow-hidden border border-white/5 mb-6">
+<!-- Time Markers -->
+<div class="flex justify-between px-4 py-1 border-b border-white/10">
+<span class="text-[9px] text-on-surface-variant font-mono">00:00</span>
+<span class="text-[9px] text-on-surface-variant font-mono">00:05</span>
+<span class="text-[9px] text-on-surface-variant font-mono">00:10</span>
+<span class="text-[9px] text-on-surface-variant font-mono">00:15</span>
+</div>
+<!-- Tracks Container -->
+<div class="p-2 flex flex-col gap-2 overflow-y-auto max-h-[160px]">
+<!-- Text Track -->
+<div class="relative h-6 bg-surface-container-low rounded-md overflow-hidden">
+<div class="absolute left-10 w-24 h-full bg-yellow-500/20 border-l-2 border-yellow-500 flex items-center px-2">
+<span class="text-[9px] text-yellow-200 font-medium truncate">Wedding Titles</span>
+</div>
+</div>
+<!-- Effects Track -->
+<div class="relative h-6 bg-surface-container-low rounded-md overflow-hidden">
+<div class="absolute left-4 w-40 h-full bg-teal-500/20 border-l-2 border-teal-500 flex items-center px-2">
+<span class="material-symbols-outlined text-[14px] text-teal-300 mr-1">magic_button</span>
+<span class="text-[9px] text-teal-200 font-medium">Golden Glow</span>
+</div>
+</div>
+<!-- Video Track -->
+<div class="relative h-10 bg-surface-container-low rounded-md overflow-hidden">
+<div class="absolute inset-0 flex opacity-30 grayscale">
+<img class="w-12 h-full object-cover border-r border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZNI7X8ipBCnuqGQeEh7cXKxXpqURaasRCeyS4L2orPEXJjIRUVsb4731MHNLQYDSzpDK6F38amEEh3vtSZMxcK2KQzJQgkVDYT5H6PGc9QQsKafhopDqucMY8gA1cFxYrcxeSLZl1469aL7VQ-b6pO1YV1LBwlXwVK-nz2crBJDh-GT0RnwfMMPmwxMqO5WBizeXkfuy1xf_B8J_rz-5k116i6xxbDK-CZRvCjeL6Xk4nBllcoOZXpSoNazX3XWmbOxLsUDGUBW0n"/>
+<img class="w-12 h-full object-cover border-r border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnXqtvwIeSIFo9RuMVF_qFkLPxiN8xBJCHNF4ueP-0IegsJiYyxx9k7AXnEc2DhbMJd0hcUQZ-hERCtFPB4jUzdYPr5OAS6FyxW2lJBXP74HvPzp4bj7oNPGnAQm-CmDWgj2QquPl5FOTT0ipO-8DJW_v0uLDe3vgwbYYHHkwNoPiHNKrJRPvIkr_AGvpJq5m1gHzCM0FFJxQEoBCXMChbbRk1lJxcMy7uwV60zoXITAj13mvclKw12jRY3WJwbK0LmLaRXMJx6vrF"/>
+<img class="w-12 h-full object-cover border-r border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqs_JrW-HIz83heIncVpFxV4bYAxOGtnm542387hTOGflPS8iRAG4UX9NWOs_8jypYIrU43s7s8cjszzTCUy35oQZICwYpuA4ICsSer0kkC2U_efHYbmwyCn8Wi9Pj80IehpCjlmM8z6BSU6TFzdRNyfj28R5Wnc6fU6Zg9aQWW9NrWZhKF4j9xOwKLh2zCXLFZcSC6Ukz37qcHsVMaeqcZVuMKwIA7es4BibIvnYPjE_0VBTjEDH5VFVQ9smvHxWvxIKbXU7x9sFn"/>
+<img class="w-12 h-full object-cover border-r border-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzCQss4ZSOduQVi7EQCZV-rfnPWyc9UKdU3hhmE3BKQh2z0mn-8q3-ZyNoSw226leqHnLVPAbIeRFIA1gBESaaJBEAo7Uc3AgrcJCi158I7-Kh36v_gTfOZI15SpQCel7HAzdyiu0I08Tt1AoFxKy3iSo8er4fm3Jtfs4ZazBh5hTeuRoj1RSnlVpRx6YXfIg-YzFAKUTzACxCZKgU8Zz2RVamvDvCVuQtJ-s2R-qikkKnGll_AqZpv9kb2YBXO578Kns-MlVkdxPy"/>
+</div>
+<div class="absolute left-0 w-3/4 h-full bg-blue-600/20 border-l-2 border-blue-500 border-r-2"></div>
+</div>
+<!-- Audio Track -->
+<div class="relative h-8 bg-surface-container-low rounded-md overflow-hidden">
+<div class="absolute inset-0 flex items-center gap-0.5 px-1">
+<div class="w-1 h-2 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-4 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-3 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-5 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-4 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-6 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-4 bg-purple-500/40 rounded-full"></div>
+<div class="w-1 h-2 bg-purple-500/40 rounded-full"></div>
+</div>
+<div class="absolute left-0 w-full h-full bg-purple-600/10 border-l-2 border-purple-500"></div>
+</div>
+</div>
+<!-- Playhead -->
+<div class="absolute left-1/3 top-0 bottom-0 w-0.5 bg-primary z-30">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 rounded-sm"></div>
+</div>
+</div>
+<!-- Export Button -->
+<button class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-h2 text-h2 font-bold shadow-[0_0_20px_rgba(39,146,255,0.3)] active:scale-[0.98] transition-transform">
+    Export Production
+</button></div>
+</main>
+</body></html>

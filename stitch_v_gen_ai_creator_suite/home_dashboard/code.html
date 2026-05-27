@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>V-GEN AI - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-background font-body-md text-body-md antialiased min-h-screen relative pb-[120px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 text-slate-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-inter font-semibold text-lg text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">V-GEN AI</h1>
+<div class="flex items-center gap-xs">
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 text-slate-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 text-slate-300 relative">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary-container rounded-full border border-surface-container-lowest"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-outline-variant/50">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A futuristic portrait of a young digital creator in a dimly lit studio environment. Neon blue and violet light spills across their face, creating a moody, high-tech cyberpunk aesthetic. The background features blurred, glowing server racks and holographic interfaces, emphasizing a deep futuristic dark corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiTcGcc4Rq98ReAWmXHdVsroz6QlsYPRlE8EYnaD_VuSBWoSTgqeHQoO4S9__J78V-6R39XCcA95lpu2t7I1ro7VJJ5-W_NRp9qJtuWSu3g1lJ6WM33P8NhOvklYNhsYLnosF1EADXACdCdtoUJmo-U8DgurWRVq172gA2RUn0jVkGozBt9b5a7a3ZkrNvlzcvwU3qjOJOxRygA7FJasVqYdBj1_vgRSIQwUhx3IqAywqkyj4cPpn4UdZX9_OBZWFG6j-WcY4CcCBd"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="mt-[80px] px-margin space-y-xl">
+<!-- Hero Section: Trending Templates -->
+<section>
+<h2 class="font-h2 text-h2 text-on-surface mb-md flex items-center gap-xs">
+<span class="text-primary">🔥</span> Weekly Trending Templates
+            </h2>
+<div class="flex overflow-x-auto gap-gutter no-scrollbar snap-x snap-mandatory pb-sm">
+<!-- Card 1 -->
+<div class="snap-start shrink-0 w-[160px] aspect-[9/16] rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant/30 hover:border-primary-container transition-colors shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract fluid simulation frozen in time. Swirling waves of deep navy blue and vibrant electric violet crash together, creating intricate foam-like structures. The lighting is dramatic and luminescent, highlighting the glassy, liquid texture against a pitch-black background, perfect for a modern AI video template thumbnail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9hQ_t0E2ojaOKMqrst9UlewJr603YpH3g27qSGK5U8UrbxNwBYbf9QrOb2K7M_Y9l_W05uVT1vJv2y-8Z2SK-VmiaNgGVGTs4hKIjf4LM42RcfQ8zEnYSu3BeMUPXLMPhBsS_rm_CO52aAeR5aRmQ91I6iFydalasrn0IO6aIhl_PCtZAbtYU-AGoUPRgdMuFDJvz-1cfLqnn6g1gZ0WltqnShSjBDvLuwvSZVpBmZxSi6ZqF-bBvyEelBOqlTnqpAMp9mHTiXB06"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-sm w-full">
+<div class="flex items-center gap-xs mb-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1.2M uses</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Neon Pulse Matrix</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="snap-start shrink-0 w-[160px] aspect-[9/16] rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant/30 hover:border-primary-container transition-colors shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A retro-futuristic 1980s synthwave landscape. A glowing wireframe grid stretches over undulating neon pink mountains towards a massive, radiant orange sun on the horizon. The sky is a deep, starry black, and the scene is rendered with crisp, high-contrast digital precision, fitting a trendy viral AI generation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgc41jD_IUDnLWnD1WcajBwS1wtVKliJwat2y8qXphdYIQHv3kGuIpWspqiYVGiV8Pvk-LQU-syZSrj6l2gzBHbKdMIRniKZ_ycWfuDpx2Yl2r7KCvjKKUWjg0SEvwhs7Ud3IpZXxUNffG2D_95760FiOp2sZw3dRUot-okZqiOv0ycXI4Cs29ED7p7NVIRJAHvzL8A3H7QIMZFS5bmvsP_iUhmDQx-ouxx_GV12xCoR1yJUBC7BWXe4rWsKthvZZYu9sGu0co1H-9"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-sm w-full">
+<div class="flex items-center gap-xs mb-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">890K uses</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Synthwave Dream</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="snap-start shrink-0 w-[160px] aspect-[9/16] rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant/30 hover:border-primary-container transition-colors shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A highly detailed, cinematic close-up of a cybernetic eye. Glowing circuitry and digital data overlays reflect in the mechanical iris. The surrounding metallic skin plates are sleek and dark, illuminated by harsh, angular neon blue lights. The mood is intense and hyper-realistic, showcasing advanced AI video capabilities." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrvtpkH7NX5AXTHOkPqMrW7ZR056s6soV-7AmZKWfKany4pU5LdKvXzY1O8SDMcBFTp8QZwquwAmKz1slU1mwZ1aAZNc6iZVKvaapFtLh25BmZvIPptEruPZ96CE8xr5mC3CIG5VvU8exiPVmZCBrEAz7tHlxlqubvDSGob7GMrCvcD6pV7wQIT4sJs-nyPGSZgRrf0StS72vUwjtHskjcvu93LkpiirkYmwR7_svvhzoWeEvw-pjIppL4QIwYvaT_IVMm4MmMVxok"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-sm w-full">
+<div class="flex items-center gap-xs mb-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">540K uses</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Cybernetic Vision</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="snap-start shrink-0 w-[160px] aspect-[9/16] rounded-xl overflow-hidden relative group cursor-pointer border border-outline-variant/30 hover:border-primary-container transition-colors shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+<img class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A mesmerizing geometric tunnel stretching infinitely. Concentric hexagons made of glowing cyan and magenta light float in a void of deep space. The perspective draws the viewer inward rapidly, creating a sense of speed and technological advancement, ideal for a fast-paced electronic music video template." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChRynZ5--xNHmap6fOLy5xhbdH8sJck-pu0fNAQb5J8rBYdNshZ9n9lKbP1eqTxOfSIX_4GmsJdDb8DeHl1BzZUBgcn4QdzeUbv_ZMq4mrd8j48RlNlcrpXdPsVCw4ClIzU9l1lkKa3q-GAJO0VhSZYeb30DCe_ZbzCdlu_XShFZOAumF_yZYNrvDkCtfZT_HeCxeo3AkCa8sRtrEQItoqIVwRVAH1MEmxf7VqSTAAw7P82U8Cr5xLjGpsgx1-tcGzcuw_c-w1sXTk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-transparent to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-sm w-full">
+<div class="flex items-center gap-xs mb-1">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">312K uses</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium truncate">Hyper Tunnel</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Trending Topics -->
+<section>
+<h2 class="font-h2 text-h2 text-on-surface mb-md flex items-center gap-xs">
+<span class="text-tertiary">📈</span> Trending Topics This Week
+            </h2>
+<div class="flex overflow-x-auto gap-sm no-scrollbar pb-xs">
+<button class="shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                    AI Art
+                </button>
+<button class="shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                    Cinematic
+                </button>
+<button class="shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                    Vlog
+                </button>
+<button class="shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                    Anime Style
+                </button>
+<button class="shrink-0 px-4 py-2 rounded-full bg-surface-container border border-outline-variant/50 text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">
+                    Cyberpunk
+                </button>
+</div>
+</section>
+<!-- Section: Trending Hashtags -->
+<section>
+<h2 class="font-h2 text-h2 text-on-surface mb-md"># Trending Hashtags</h2>
+<div class="flex flex-wrap gap-sm">
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-fixed border border-primary-container/30 font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors">
+                    #Reels
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-fixed border border-primary-container/30 font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors">
+                    #Viral
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-fixed border border-primary-container/30 font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors">
+                    #Telugu
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-fixed border border-primary-container/30 font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors">
+                    #AIVideo
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-fixed border border-primary-container/30 font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors">
+                    #Trending
+                </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary-container/10 text-primary-fixed border border-primary-container/30 font-label-sm text-label-sm hover:bg-primary-container/20 transition-colors">
+                    #Creator
+                </button>
+</div>
+</section>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-[90px] left-1/2 -translate-x-1/2 z-40 flex items-center gap-sm px-6 py-3 rounded-full bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-h2 text-h2 font-semibold shadow-[0_0_20px_rgba(30,144,255,0.3)] hover:scale-105 transition-transform duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add</span>
+        Create Video
+    </button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-slate-950/80 backdrop-blur-xl shadow-[0_-4px_20px_rgba(30,144,255,0.15)]">
+<!-- Tab: Home (Active) -->
+<a class="flex flex-col items-center justify-center text-blue-400 after:content-[''] after:w-1 after:h-1 after:bg-blue-400 after:rounded-full after:mt-1 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Home</span>
+</a>
+<!-- Tab: Templates -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Templates</span>
+</a>
+<!-- Tab: Create -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 0;">add_circle</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Create</span>
+</a>
+<!-- Tab: Podcast -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 0;">mic</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Podcast</span>
+</a>
+<!-- Tab: Profile -->
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 0;">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>V-GEN AI - Background Environment Picker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .neon-glow {
+            box-shadow: 0 0 12px rgba(30, 144, 255, 0.3);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10 flat no-shadows">
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 text-slate-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">V-GEN AI</div>
+<div class="flex items-center gap-2 bg-surface-container-highest px-3 py-1.5 rounded-full border border-outline-variant/30">
+<span class="text-[14px]">💎</span>
+<span class="font-label-sm text-primary">120 Credits</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-margin max-w-7xl mx-auto">
+<!-- Header & Filters -->
+<div class="mb-lg">
+<h1 class="font-h1 text-h1 mb-md">Environments</h1>
+<div class="flex gap-sm overflow-x-auto pb-2 scrollbar-hide">
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container border border-outline-variant/50 text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors">Free</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-primary-container/20 border border-primary text-primary neon-glow whitespace-nowrap">Premium</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container border border-outline-variant/50 text-on-surface-variant whitespace-nowrap hover:bg-surface-container-high transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                    Credits Required
+                </button>
+</div>
+</div>
+<!-- Environment Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter">
+<!-- Card 1 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#16213E] border border-outline-variant/30 transition-all duration-300 hover:border-primary/50">
+<div class="aspect-square w-full relative">
+<img alt="Royal Palace Wedding" class="w-full h-full object-cover" data-alt="A highly detailed cinematic shot of a lavish royal palace wedding hall set up. The scene is illuminated by grand crystal chandeliers casting a warm, romantic glow over elegantly set tables with tall floral centerpieces. Deep shadows and rich golds dominate the corporate modern, deep futuristic dark aesthetic. The atmosphere is sophisticated and ready for high-end AI content generation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAopZ6yN2OUwVeV95v5L-qJ8XECz4_RWMCfxydmsZdQtqEwQ-zDOX8-Ev4KHqQ3rRoLxskA9CzStka6CxJ7Ba1ewhHZpRxQQmiXsh3JmyKY2nEWYXHAq8XFMiQ82ojDh0pjRPNAFQkAqfIIQBDiE6BX4QpBdwOmk8PNfDPEwQfqjDwxleH0e81pEtbRW6NtLgW35QOUQYRfPdkZbNNlElJyUzbDMVey5JlD5njDj6VTIgD-QFuWvLntnANuqOneh2TN5S7YKB6tHy1S"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-sm">
+<h2 class="font-h2 text-h2 text-on-surface truncate">Royal Palace - Wedding</h2>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#16213E] border border-outline-variant/30 transition-all duration-300 hover:border-primary/50">
+<div class="aspect-square w-full relative">
+<img alt="Night Reception Hall" class="w-full h-full object-cover" data-alt="A striking digital render of a night reception hall bathed in neon blue and violet lights. The scene features sleek, glassmorphic tables and a dark, moody ambiance fitting a deep futuristic dark design system. The lighting is dramatic, highlighting architectural elements against deep navy shadows. The setting feels luxurious, modern, and ready for virtual event generation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT3S0EemwT-39kj-eifKJ3g3jZFwZN262sgJsV6wH172sUZO8fbHgUXpd67TdA-TOOLlupyUDujuXuJ5OXLnVBGpLBm9Rbxw5fkp6YUSRTvvTK4_eqGW-lxtvr04TZjeknG1zNi0QNmSEd7NXOvVvOXyMC6QgicX73nvLU1h8kVv_B0QSnMwnOYzhC8Af5D3YXcuv55ZwBES8I6jXHAVpZKP7Atj26M-7EaUMyA95wWwwsMRA9Ww770K9lAGfYIasI9Nzv2lDwi9oW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-sm">
+<h2 class="font-h2 text-h2 text-on-surface truncate">Night Reception Hall</h2>
+</div>
+</div>
+</div>
+<!-- Card 3 (Premium) -->
+<div class="group relative rounded-xl overflow-hidden bg-[#16213E] border border-outline-variant/30 transition-all duration-300 hover:border-primary/50 flex flex-col">
+<div class="aspect-square w-full relative">
+<img alt="Luxury Office" class="w-full h-full object-cover" data-alt="A premium 3D visualization of a high-tech luxury office interior. Floor-to-ceiling windows look out over a cyberpunk cityscape at dusk. Inside, sharp minimalist furniture is accented by subtle cyan LED strips, reflecting the deep futuristic dark aesthetic. The lighting is cool and professional, emphasizing glassmorphism and corporate modern structures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkauhMSMT46bz9Qbk6Xp4aR3XLNL2KVGfhMKYD4D2HmxYBGRK7zpx_395znF-7c0AeJaNBNTW2cMOHjWGh-VuZ5zM15nHXR9cGdUgvbErkt9VvXJ6Fg05kzcywH2KfoM7wWM2_8cQsBMvS8QNgl2aZJipZLVgVSrRhhzqtw1gg2S_3euun-BBvoHl-_R8MYINH3iXkNFt2Rt_uhBYUQhbOs3XZUX43BfpS01sh-Ez6N2GbWExjRMs5FoLalvxhlAGi7A9QvojO8pLZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-sm">
+<h2 class="font-h2 text-h2 text-on-surface truncate mb-1">Luxury Office</h2>
+</div>
+</div>
+<div class="p-sm pt-0 mt-auto bg-background">
+<button class="w-full bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm py-2 rounded-lg neon-glow transition-transform active:scale-95 flex items-center justify-center gap-1">
+                        Use Credits: 50 pts
+                    </button>
+</div>
+</div>
+<!-- Card 4 (Premium) -->
+<div class="group relative rounded-xl overflow-hidden bg-[#16213E] border border-outline-variant/30 transition-all duration-300 hover:border-primary/50 flex flex-col">
+<div class="aspect-square w-full relative">
+<img alt="Foreign Location - Paris" class="w-full h-full object-cover" data-alt="A stylized, cinematic view of a Paris balcony at night overlooking the glowing Eiffel Tower. The scene is rendered in a deep futuristic dark style, with moody navy tones and striking gold and neon highlights. The architectural details are sharp and modern, blending corporate sleekness with romantic location vibes. The overall aesthetic is high-end and atmospheric." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvc_f5sBRxp513sr21SQcUaHOJwS5zlvtXBR0uUDylZ7O99FYcbfrPS_uHAiwWsalxau8xvuPlmTgwV81hmqilkJSyLgJc7t2OPrI4rm4G-R8cusaZ2PhFh4MVhOx6f4mXPYCh8j74BmFgqm1LBLYUy20gixhDq4qfJb5FghcPCJ8XKR_w_b8NqlK8VdZNxHdnq0sFwZIBTXDk5c74gCz2Q2P9NOndfi381NhnyNg1hx3vbBPibHKyZ8MPdKbVD-Gigd2Cbz85ffgb"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-sm">
+<h2 class="font-h2 text-h2 text-on-surface truncate mb-1">Foreign Location - Paris</h2>
+</div>
+</div>
+<div class="p-sm pt-0 mt-auto bg-background">
+<button class="w-full bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm py-2 rounded-lg neon-glow transition-transform active:scale-95 flex items-center justify-center gap-1">
+                        Use Credits: 50 pts
+                    </button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group relative rounded-xl overflow-hidden bg-[#16213E] border border-outline-variant/30 transition-all duration-300 hover:border-primary/50">
+<div class="aspect-square w-full relative">
+<img alt="Garden Party" class="w-full h-full object-cover" data-alt="A beautiful twilight garden party setting rendered with a sophisticated dark aesthetic. String lights glow warmly against a deep blue, starry night sky. The scene features lush, dark silhouettes of foliage framing elegant outdoor furniture. The visual style integrates glassmorphism and subtle neon accents, perfectly matching a futuristic creator tool interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAfvh4NRWR2VxmpZu0d2nl6_O02_2RGd9WtHCyAlv69AFGaKL1jSy23iEFDE2zAShqZBBBJLpU_eHKY5tQLjYsAEGLybBQ2tT5dXTCYFsY3tVrjNheLmmX_xkHZ4DVeO15SxtsW4WAk_eRuQEtjwA5s3uqPnZpGJRutQ1yDola5QKETrtIeijVjYscQlBNCiOfpnPKrDSFuK4kqw636J1J-8Oom7Iath4hSJ6MSQzvK_g-fvtLZw1ezIF_Oz1YMnHTemqlVzU6_KI8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 w-full p-sm">
+<h2 class="font-h2 text-h2 text-on-surface truncate">Garden Party</h2>
+</div>
+</div>
+</div>
+<!-- Card 6 (Premium) -->
+<div class="group relative rounded-xl overflow-hidden bg-[#16213E] border border-outline-variant/30 transition-all duration-300 hover:border-primary/50 flex flex-col">
+<div class="aspect-square w-full relative">
+<img alt="Cinematic Studio" class="w-full h-full object-cover" data-alt="An ultra-realistic render of a high-end cinematic studio environment. Professional lighting rigs and softboxes cast dramatic shadows across a sleek, dark soundstage. The atmosphere is professional and high-tech, dominated by deep blacks and cool blue rim lighting. The design aligns with a deep futuristic dark corporate aesthetic, ideal for advanced video generation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4gmfkH5Mg6oZ1ZxSXZjd7Yjih17ZMDvqZFPdkVmu-VgK52LkF57afPNJb6NKmwd2CxvP2lo7GJml6r0Tc5MESi92z2fEUgQt83nkJ1jmOJfdaQoy2Wgk7r6miIhQ9lDIr8LI5OWvOVboyOuRkkLqxcArQMrueqJBhzEg0_R1RUblQpzVx3-rSRu3L2laQ_BC4PEja7czwvKgsEpOQov-xT_MDStm0PpifcwllNcaBoTmc6FH45kE0Pkhar-T4rGZEu3DHFOM06LGu"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="absolute top-sm right-sm bg-surface-container-highest/80 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center border border-white/10">
+<span class="material-symbols-outlined text-[16px] text-tertiary">lock</span>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-sm">
+<h2 class="font-h2 text-h2 text-on-surface truncate mb-1">Cinematic Studio</h2>
+</div>
+</div>
+<div class="p-sm pt-0 mt-auto bg-background">
+<button class="w-full bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] text-white font-label-sm text-label-sm py-2 rounded-lg neon-glow transition-transform active:scale-95 flex items-center justify-center gap-1">
+                        Use Credits: 50 pts
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-slate-950/80 backdrop-blur-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(30,144,255,0.15)] md:hidden">
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">auto_awesome</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Templates</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-400 after:content-[''] after:w-1 after:h-1 after:bg-blue-400 after:rounded-full after:mt-1 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">mic</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Podcast</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:opacity-100 transition-opacity active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-inter text-[10px] font-medium tracking-wide">Profile</span>
+</a>
+</nav>
+</body></html>

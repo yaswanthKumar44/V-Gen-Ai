@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>V-GEN AI - Video Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #131318; color: #e4e1e9; }
+        .glass-panel { background: rgba(26, 26, 46, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-glow { text-shadow: 0 0 10px rgba(165, 200, 255, 0.5); }
+        .btn-glow { box-shadow: 0 0 12px rgba(39, 146, 255, 0.3); }
+        
+        /* Hide scrollbar for toolbar */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="h-screen w-full flex flex-col overflow-hidden font-body-md text-body-md antialiased">
+<!-- Top Navigation (Custom for Editor, overriding standard TopAppBar due to specific requirements) -->
+<header class="flex-none h-14 bg-surface-container-highest border-b border-white/10 flex items-center justify-between px-4 z-50">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/5 transition-colors text-on-surface">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-h2 text-h2 text-on-surface">New Project</h1>
+<button class="px-4 py-1.5 bg-primary-container text-white font-label-sm text-label-sm rounded-full btn-glow hover:bg-primary-container/90 transition-colors">
+            Export
+        </button>
+</header>
+<!-- Main Editor Canvas -->
+<main class="flex-1 flex flex-col overflow-hidden relative bg-background">
+<!-- Video Preview Area -->
+<section class="flex-none relative w-full bg-black aspect-video flex items-center justify-center overflow-hidden">
+<img alt="Preview" class="w-full h-full object-contain" data-alt="A cinematic, high-definition portrait of a person standing against a simple, slightly textured dark background. The lighting is dramatic, with subtle cool blue edge lighting highlighting the subject's profile, typical of high-end video production. The overall aesthetic matches the deep futuristic dark UI, maintaining a professional and crisp visual tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxV6iTjQZ_TyhfoUt-aD5rydtcKn9_vFiQ59P1Ifv2LPNIQc45wW7uQP3IQukG93cawHnBMmj59ra7YzNr7_XNu5MjIkbnlcaL8Q8aiaCDT_H5e1CSy3BuS6lN_txcbVcO_VfjvVzuweAHhCJIunHtma54RXg1dP1soC9bN2tUPD7ltsQQGHDlO0TX9xDunNbv1qgF62uDHfc51PDlzawoXDPNCTMNvw_mT87A54-4z0eofWnlj1Lvn6KoPoBd9e0dtSq6HFlio87Q"/>
+<!-- Playback Controls Overlay (Subtle) -->
+<div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex items-center gap-4 bg-black/50 backdrop-blur-md rounded-full px-4 py-2 border border-white/10">
+<button class="text-white hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">fast_rewind</span></button>
+<button class="text-white hover:text-primary transition-colors"><span class="material-symbols-outlined text-[24px]">play_arrow</span></button>
+<button class="text-white hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">fast_forward</span></button>
+<div class="w-[1px] h-4 bg-white/20 mx-2"></div>
+<span class="font-label-sm text-label-sm text-white/80 font-mono">00:01:24</span>
+</div>
+</section>
+<!-- Tool Action Bar (Horizontal Scroll) -->
+<section class="flex-none h-16 bg-surface-container border-b border-white/5 flex items-center px-2">
+<div class="flex items-center gap-6 overflow-x-auto hide-scrollbar w-full px-2 py-2">
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-primary">
+<span class="material-symbols-outlined text-[24px]">content_cut</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Split</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">straighten</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Trim</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">speed</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Speed</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">history</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Reverse</span>
+</button>
+<div class="w-[1px] h-8 bg-white/10 mx-1 flex-none"></div>
+<button class="flex flex-col items-center gap-1 min-w-[60px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">animation</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Transitions</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">auto_awesome</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Filters</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">title</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Text</span>
+</button>
+<button class="flex flex-col items-center gap-1 min-w-[50px] text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[24px]">mood</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">Stickers</span>
+</button>
+<div class="w-[1px] h-8 bg-white/10 mx-1 flex-none"></div>
+<button class="flex flex-col items-center gap-1 min-w-[60px] text-tertiary-fixed drop-shadow-[0_0_8px_rgba(85,252,208,0.4)]">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+<span class="font-label-sm text-[10px] uppercase tracking-wider">AI Tools</span>
+</button>
+</div>
+</section>
+<!-- Timeline Scrubber Area -->
+<section class="flex-1 bg-surface-container-lowest relative overflow-y-auto overflow-x-hidden flex flex-col">
+<!-- Timeline Ruler -->
+<div class="h-6 flex-none bg-surface-container-lowest border-b border-white/5 relative overflow-hidden flex items-end">
+<div class="w-[200%] h-full relative" style="transform: translateX(-10%);">
+<!-- Ticks -->
+<div class="absolute bottom-0 w-full flex justify-between px-4 text-[10px] text-on-surface-variant/50 font-mono">
+<div class="flex flex-col items-center"><div class="h-2 w-[1px] bg-white/20 mb-1"></div>00:00</div>
+<div class="flex flex-col items-center"><div class="h-1 w-[1px] bg-white/10 mb-1"></div></div>
+<div class="flex flex-col items-center"><div class="h-2 w-[1px] bg-white/20 mb-1"></div>00:05</div>
+<div class="flex flex-col items-center"><div class="h-1 w-[1px] bg-white/10 mb-1"></div></div>
+<div class="flex flex-col items-center"><div class="h-2 w-[1px] bg-white/20 mb-1"></div>00:10</div>
+<div class="flex flex-col items-center"><div class="h-1 w-[1px] bg-white/10 mb-1"></div></div>
+<div class="flex flex-col items-center"><div class="h-2 w-[1px] bg-white/20 mb-1"></div>00:15</div>
+</div>
+</div>
+<!-- Playhead Marker (Top) -->
+<div class="absolute top-0 left-1/3 w-3 h-3 bg-white rounded-t-sm z-20 flex items-center justify-center transform -translate-x-1/2">
+<div class="w-1 h-1 bg-black rounded-full"></div>
+</div>
+</div>
+<!-- Tracks Container -->
+<div class="relative flex-1 overflow-hidden py-2">
+<!-- Vertical Playhead Line -->
+<div class="absolute top-0 bottom-0 left-1/3 w-[1px] bg-white z-10 shadow-[0_0_8px_rgba(255,255,255,0.8)]"></div>
+<!-- Tracks (Simulated horizontal scroll offset) -->
+<div class="w-[150%] flex flex-col gap-1 px-4" style="transform: translateX(-5%);">
+<!-- Text Track (Purple) -->
+<div class="h-8 flex items-center relative group">
+<div class="w-8 h-full flex-none flex items-center justify-center text-on-surface-variant/50 border-r border-white/5 mr-2">
+<span class="material-symbols-outlined text-[16px]">title</span>
+</div>
+<div class="flex-1 h-full relative">
+<div class="absolute left-[15%] w-[30%] h-full bg-secondary-container/40 border border-secondary-container rounded-sm flex items-center px-2 overflow-hidden">
+<span class="font-label-sm text-[10px] text-secondary-fixed truncate">Intro Title</span>
+</div>
+</div>
+</div>
+<!-- Video Track (Blue - Main) -->
+<div class="h-14 flex items-center relative bg-white/5 rounded-l-sm border-l-2 border-primary">
+<div class="w-8 h-full flex-none flex items-center justify-center text-primary border-r border-white/5 mr-2 bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">videocam</span>
+</div>
+<div class="flex-1 h-full relative py-1">
+<!-- Clip 1 -->
+<div class="absolute left-0 w-[45%] h-full bg-primary-container/20 border border-primary-container rounded-sm flex items-center px-1 overflow-hidden">
+<!-- Simulated video thumbnails -->
+<div class="w-full h-full flex gap-[1px] opacity-60">
+<div class="flex-1 bg-surface-variant"></div>
+<div class="flex-1 bg-surface-variant"></div>
+<div class="flex-1 bg-surface-variant"></div>
+</div>
+<div class="absolute inset-0 border-2 border-white rounded-sm z-10 pointer-events-none"></div> <!-- Selected state -->
+</div>
+<!-- Split Indicator -->
+<div class="absolute left-[45%] w-[2px] h-full bg-white z-20 flex flex-col justify-between">
+<div class="w-2 h-2 bg-white rounded-full -ml-[3px] -mt-1"></div>
+<div class="w-2 h-2 bg-white rounded-full -ml-[3px] -mb-1"></div>
+</div>
+<!-- Clip 2 -->
+<div class="absolute left-[45%] w-[40%] h-full bg-primary-container/20 border border-primary-container/50 rounded-sm flex items-center px-1 overflow-hidden opacity-80">
+<div class="w-full h-full flex gap-[1px] opacity-40">
+<div class="flex-1 bg-surface-variant"></div>
+<div class="flex-1 bg-surface-variant"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Audio Track (Green) -->
+<div class="h-10 flex items-center relative">
+<div class="w-8 h-full flex-none flex items-center justify-center text-on-surface-variant/50 border-r border-white/5 mr-2">
+<span class="material-symbols-outlined text-[16px]">music_note</span>
+</div>
+<div class="flex-1 h-full relative py-1">
+<div class="absolute left-0 w-[85%] h-full bg-tertiary-container/20 border border-tertiary-container rounded-sm flex items-center px-2 overflow-hidden">
+<!-- Simulated waveform -->
+<svg class="w-full h-full opacity-70 stroke-tertiary" preserveaspectratio="none" viewbox="0 0 100 20">
+<path d="M0,10 L2,5 L4,15 L6,8 L8,12 L10,2 L12,18 L14,7 L16,13 L18,4 L20,16 L22,9 L24,11 L26,3 L28,17 L30,6 L32,14 L34,5 L36,15 L38,8 L40,12 L42,2 L44,18 L46,7 L48,13 L50,4" fill="none" stroke-width="0.5" vector-effect="non-scaling-stroke"></path>
+<path d="M50,4 L52,16 L54,9 L56,11 L58,3 L60,17 L62,6 L64,14 L66,5 L68,15 L70,8 L72,12 L74,2 L76,18 L78,7 L80,13 L82,4 L84,16 L86,9 L88,11 L90,3 L92,17 L94,6 L96,14 L98,5 L100,10" fill="none" stroke-width="0.5" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Effects Track (Orange/Yellow - mapped to surface-tint conceptually) -->
+<div class="h-6 flex items-center relative">
+<div class="w-8 h-full flex-none flex items-center justify-center text-on-surface-variant/50 border-r border-white/5 mr-2">
+<span class="material-symbols-outlined text-[16px]">auto_fix_high</span>
+</div>
+<div class="flex-1 h-full relative py-0.5">
+<div class="absolute left-[30%] w-[15%] h-full bg-surface-tint/20 border border-surface-tint rounded-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Properties Panel (Active tool context: Split) -->
+<section class="flex-none bg-surface-container-highest rounded-t-xl border-t border-white/10 p-4 pb-safe glass-panel">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[20px]">content_cut</span>
+<h2 class="font-h2 text-h2">Split Clip</h2>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white/10 text-on-surface hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-variant hover:bg-surface-bright border border-white/10 rounded-lg py-3 flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-primary">delete</span>
+<span class="font-label-sm text-label-sm text-on-surface">Delete Left</span>
+</button>
+<button class="flex-1 bg-surface-variant hover:bg-surface-bright border border-white/10 rounded-lg py-3 flex flex-col items-center justify-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-primary">delete</span>
+<span class="font-label-sm text-label-sm text-on-surface">Delete Right</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

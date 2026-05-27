@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>V-GEN AI - AI Tools Panel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #1A1A2E; }
+        .glass-panel {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .ai-card {
+            background-color: #16213E;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .ai-card:active {
+            border-color: #1E90FF;
+            box-shadow: 0 0 12px rgba(30, 144, 255, 0.3);
+        }
+        .btn-try {
+            background: linear-gradient(135deg, #1E90FF, #7B2FFF);
+            box-shadow: 0 0 12px rgba(30, 144, 255, 0.3);
+        }
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background min-h-screen relative overflow-hidden flex flex-col font-body-md text-body-md">
+<!-- Mock Background Editor Content to give context to the bottom sheet -->
+<div class="flex-1 relative z-0 opacity-40">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A modern video editing timeline interface visible behind a dark glassmorphism overlay. The UI is sleek, futuristic, and heavily relies on deep blacks and navy tones. Audio waveforms and video tracks are visible in neon cyan and purple accents, suggesting a high-tech, professional creator environment. The lighting is low-key, evoking a focused late-night editing session." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBv2gk469GlcVC2i50o7oYqfIWpDxM1r1VEvY6VIhYNrKOPMubKGXPraZaduIf8eluHa5optSrj4kWCul_KxyNzbcuL9D2V9CXgte5cd36x8ayU9O0QqRMAMCBRXDTvP4cP0qT0kN-97TCfCaPk39y73NpqEfoLB04buXhX2DpfLO9mgWxy_qn1sLUm2sMPvFvVRAr2aXIMeJBx5fyWb_EtRUiCO3CkRW0yzxfNWtgYVNnHv4kqrV-96doHpSbk6aCy7CMUgOTAXqv9');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1A1A2E] via-transparent to-transparent"></div>
+</div>
+<!-- Bottom Sheet AI Tools Panel -->
+<div class="absolute bottom-0 left-0 right-0 z-50 glass-panel rounded-t-[32px] pt-md pb-safe px-margin flex flex-col max-h-[751px]">
+<!-- Drag Handle -->
+<div class="w-full flex justify-center mb-md">
+<div class="w-12 h-1.5 bg-outline-variant rounded-full opacity-50"></div>
+</div>
+<!-- Header -->
+<div class="flex items-center justify-between mb-lg px-sm">
+<h1 class="font-h1 text-h1 text-on-surface flex items-center gap-sm">
+<span class="text-primary-container">✨</span> AI Features
+            </h1>
+<button class="p-2 rounded-full bg-surface-container-highest/50 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+</button>
+</div>
+<!-- Scrollable List of AI Tools -->
+<div class="flex-1 overflow-y-auto pb-[100px] flex flex-col gap-gutter px-sm">
+<!-- Tool 1 -->
+<div class="ai-card rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center shrink-0 border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container text-[24px]" data-icon="graphic_eq" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">Audio Denoise</h2>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Remove background noise instantly</p>
+</div>
+<button class="btn-try font-label-sm text-label-sm text-white px-lg py-sm rounded-full shrink-0 self-center">
+                    Try
+                </button>
+</div>
+<!-- Tool 2 -->
+<div class="ai-card rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/20 flex items-center justify-center shrink-0 border border-tertiary-container/30">
+<span class="material-symbols-outlined text-tertiary text-[24px]" data-icon="closed_caption" style="font-variation-settings: 'FILL' 1;">closed_caption</span>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">Auto Captions</h2>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Generate subtitles in Telugu, Hindi, English</p>
+</div>
+<button class="btn-try font-label-sm text-label-sm text-white px-lg py-sm rounded-full shrink-0 self-center">
+                    Try
+                </button>
+</div>
+<!-- Tool 3 -->
+<div class="ai-card rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-[#FFD700]/20 flex items-center justify-center shrink-0 border border-[#FFD700]/30">
+<span class="material-symbols-outlined text-[#FFD700] text-[24px]" data-icon="lightbulb" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">AI Prompts</h2>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Get content ideas based on trends</p>
+</div>
+<button class="btn-try font-label-sm text-label-sm text-white px-lg py-sm rounded-full shrink-0 self-center">
+                    Try
+                </button>
+</div>
+<!-- Tool 4 -->
+<div class="ai-card rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-[#FF00FF]/20 flex items-center justify-center shrink-0 border border-[#FF00FF]/30">
+<span class="material-symbols-outlined text-[#FF00FF] text-[24px]" data-icon="local_fire_department" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">Viral Prediction</h2>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Score your video's viral potential</p>
+</div>
+<button class="btn-try font-label-sm text-label-sm text-white px-lg py-sm rounded-full shrink-0 self-center">
+                    Try
+                </button>
+</div>
+<!-- Tool 5 -->
+<div class="ai-card rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-[#00FFFF]/20 flex items-center justify-center shrink-0 border border-[#00FFFF]/30">
+<span class="material-symbols-outlined text-[#00FFFF] text-[24px]" data-icon="wallpaper" style="font-variation-settings: 'FILL' 1;">wallpaper</span>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">AI Virtual Production</h2>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Replace backgrounds cinematically</p>
+</div>
+<button class="btn-try font-label-sm text-label-sm text-white px-lg py-sm rounded-full shrink-0 self-center">
+                    Try
+                </button>
+</div>
+<!-- Tool 6 -->
+<div class="ai-card rounded-xl p-md flex items-start gap-md">
+<div class="w-12 h-12 rounded-lg bg-error/20 flex items-center justify-center shrink-0 border border-error/30">
+<span class="material-symbols-outlined text-error text-[24px]" data-icon="content_cut" style="font-variation-settings: 'FILL' 1;">content_cut</span>
+</div>
+<div class="flex-1">
+<h2 class="font-h2 text-h2 text-on-surface mb-xs">AI Subject Segmentation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Auto-detect &amp; isolate subject</p>
+</div>
+<button class="btn-try font-label-sm text-label-sm text-white px-lg py-sm rounded-full shrink-0 self-center">
+                    Try
+                </button>
+</div>
+</div>
+</div>
+</body></html>

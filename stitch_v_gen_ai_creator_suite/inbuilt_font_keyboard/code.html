@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>V-GEN AI - Font Keyboard / Text Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#55fcd0",
+                        "on-secondary-container": "#d4c0ff",
+                        "on-primary": "#00315f",
+                        "on-primary-container": "#002a53",
+                        "inverse-primary": "#005faf",
+                        "on-surface-variant": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a5c8ff",
+                        "secondary-container": "#6800ec",
+                        "on-secondary-fixed": "#24005b",
+                        "secondary-fixed": "#eaddff",
+                        "background": "#131318",
+                        "inverse-on-surface": "#303036",
+                        "outline-variant": "#404753",
+                        "on-secondary-fixed-variant": "#5700c8",
+                        "secondary-fixed-dim": "#d1bcff",
+                        "surface": "#131318",
+                        "outline": "#8a919f",
+                        "on-tertiary-fixed-variant": "#00513f",
+                        "on-secondary": "#3d0090",
+                        "surface-container-highest": "#35343a",
+                        "tertiary-fixed-dim": "#28dfb5",
+                        "surface-container": "#1f1f25",
+                        "secondary": "#d1bcff",
+                        "on-error": "#690005",
+                        "tertiary": "#28dfb5",
+                        "surface-container-high": "#2a292f",
+                        "on-tertiary-fixed": "#002118",
+                        "surface-dim": "#131318",
+                        "on-surface": "#e4e1e9",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e4e1e9",
+                        "surface-container-lowest": "#0e0e13",
+                        "primary-fixed-dim": "#a5c8ff",
+                        "on-primary-fixed": "#001c3a",
+                        "primary-container": "#2792ff",
+                        "surface-container-low": "#1b1b20",
+                        "primary": "#a5c8ff",
+                        "surface-variant": "#35343a",
+                        "surface-bright": "#39383e",
+                        "tertiary-container": "#00a483",
+                        "on-tertiary-container": "#003025",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d4e3ff",
+                        "on-primary-fixed-variant": "#004786",
+                        "on-tertiary": "#00382b",
+                        "inverse-surface": "#e4e1e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin": "20px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "h1": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Hide scrollbar for clean horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pb-[100px] pt-[80px]">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-white/10 flat no-shadows">
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity flex items-center justify-center text-slate-300">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="text-xl font-black italic tracking-tighter bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+            V-GEN AI
+        </div>
+<button class="hover:bg-white/5 rounded-full p-2 transition-colors active:opacity-70 transition-opacity flex items-center justify-center text-slate-300">
+<span class="material-symbols-outlined">check</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col w-full max-w-lg mx-auto overflow-hidden">
+<!-- Video Preview Area -->
+<div class="w-full px-margin mb-lg shrink-0">
+<div class="w-full aspect-video bg-surface-container rounded-xl overflow-hidden relative border border-white/10 flex items-center justify-center">
+<img alt="Video Preview" class="w-full h-full object-cover opacity-80" data-alt="A futuristic, deep dark aesthetic video frame showing a highly detailed, abstract neon landscape with glowing electric blue and deep purple accents. The scene is cinematic, moody, and highly polished, fitting a high-tech AI video generation tool's preview window." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArjRXMZJX8xJng7bAsdgeb4m0sW-F9UTOCqmAJRaOKaAs07kRE8yaeFePwconzMWgqmXk_7kXEwsk1osl7no6h5i-GgzulAHQBA5Mm8bQtg3LoepC9TygE85p71Jz7Kfd__OjggaroFmvYjt66qDL0RcyEmpMbhPWo0pclu8TdQn_DPZRwanjX9A5y0HYeKgTzW6H33LIav7drzMRGe-UwX28IpeNRTgbWER666ZadhDkiPntmmb70P7-xTmF483hqO2aLtwDl7vMm"/>
+<!-- Text Overlay Preview -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<span class="text-4xl font-bold text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" style="font-family: serif;">నమస్తే</span>
+</div>
+</div>
+</div>
+<!-- Editor Controls Container -->
+<div class="flex-1 bg-surface-container-low rounded-t-[32px] border-t border-white/5 pt-lg flex flex-col">
+<!-- Text Input -->
+<div class="px-margin mb-md shrink-0">
+<input class="w-full bg-[#1A1A2E] text-white border border-white/10 rounded-xl px-4 py-3 font-body-md focus:outline-none focus:border-tertiary-fixed/50 focus:ring-1 focus:ring-tertiary-fixed/50 transition-all text-center text-xl" placeholder="Type here..." type="text" value="నమస్తే"/>
+</div>
+<!-- Language Tabs -->
+<div class="w-full overflow-x-auto no-scrollbar px-margin mb-lg shrink-0">
+<div class="flex space-x-sm">
+<button class="px-4 py-2 rounded-full border border-white/10 text-on-surface-variant font-label-sm whitespace-nowrap bg-surface-container">Latin</button>
+<button class="px-4 py-2 rounded-full border border-tertiary-fixed text-tertiary-fixed font-label-sm whitespace-nowrap bg-tertiary-fixed/10 drop-shadow-[0_0_12px_rgba(85,252,208,0.3)]">Telugu తె</button>
+<button class="px-4 py-2 rounded-full border border-white/10 text-on-surface-variant font-label-sm whitespace-nowrap bg-surface-container">Hindi हि</button>
+<button class="px-4 py-2 rounded-full border border-white/10 text-on-surface-variant font-label-sm whitespace-nowrap bg-surface-container">Arabic</button>
+<button class="px-4 py-2 rounded-full border border-white/10 text-on-surface-variant font-label-sm whitespace-nowrap bg-surface-container">Tamil த</button>
+</div>
+</div>
+<!-- Tools & Styles Strip -->
+<div class="w-full overflow-x-auto no-scrollbar px-margin mb-md shrink-0 border-b border-white/5 pb-sm">
+<div class="flex items-center space-x-md">
+<div class="flex bg-surface-container rounded-lg p-1 border border-white/5">
+<button class="w-10 h-10 rounded flex items-center justify-center text-white bg-white/10"><span class="material-symbols-outlined">format_bold</span></button>
+<button class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">format_italic</span></button>
+<button class="w-10 h-10 rounded flex items-center justify-center text-on-surface-variant"><span class="material-symbols-outlined">format_underlined</span></button>
+</div>
+<div class="h-6 w-px bg-white/10 shrink-0"></div>
+<button class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-surface-container border border-white/5 text-on-surface-variant font-label-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">format_color_text</span>
+<span>Shadow</span>
+</button>
+<button class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-surface-container border border-white/5 text-on-surface-variant font-label-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">border_color</span>
+<span>Outline</span>
+</button>
+<button class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-surface-container border border-white/5 text-on-surface-variant font-label-sm whitespace-nowrap">
+<span class="material-symbols-outlined text-[18px]">gradient</span>
+<span>Gradient</span>
+</button>
+</div>
+</div>
+<!-- Font Grid (Scrollable) -->
+<div class="flex-1 overflow-y-auto px-margin mb-md">
+<div class="grid grid-cols-3 gap-3">
+<!-- Font Items -->
+<button class="bg-[#16213E] border border-tertiary-fixed rounded-xl p-3 flex flex-col items-center justify-center aspect-square relative drop-shadow-[0_0_12px_rgba(85,252,208,0.2)]">
+<span class="text-2xl text-white mb-2" style="font-family: serif;">తెలుగు</span>
+<span class="font-label-sm text-tertiary-fixed text-[10px]">Mandali</span>
+</button>
+<button class="bg-[#16213E] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center aspect-square transition-colors active:bg-white/5">
+<span class="text-2xl text-white mb-2" style="font-family: sans-serif;">తెలుగు</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Ramabhadra</span>
+</button>
+<button class="bg-[#16213E] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center aspect-square transition-colors active:bg-white/5">
+<span class="text-2xl text-white mb-2 font-bold" style="font-family: sans-serif;">తెలుగు</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Gidugu</span>
+</button>
+<button class="bg-[#16213E] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center aspect-square transition-colors active:bg-white/5">
+<span class="text-2xl text-white mb-2 italic" style="font-family: serif;">తెలుగు</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Tenali</span>
+</button>
+<button class="bg-[#16213E] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center aspect-square transition-colors active:bg-white/5">
+<span class="text-2xl text-white mb-2 font-light" style="font-family: sans-serif;">తెలుగు</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">NTR</span>
+</button>
+<button class="bg-[#16213E] border border-white/10 rounded-xl p-3 flex flex-col items-center justify-center aspect-square transition-colors active:bg-white/5">
+<span class="text-2xl text-white mb-2" style="font-family: cursive;">తెలుగు</span>
+<span class="font-label-sm text-on-surface-variant text-[10px]">Suravaram</span>
+</button>
+</div>
+</div>
+<!-- Bottom Controls: Size & Add Button -->
+<div class="px-margin pb-xl pt-md bg-surface-container border-t border-white/5 shrink-0">
+<div class="flex items-center space-x-4 mb-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">format_size</span>
+<div class="flex-1 h-1 bg-surface-highest rounded-full relative">
+<div class="absolute left-0 top-0 h-full w-1/2 bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] rounded-full"></div>
+<div class="absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_8px_rgba(30,144,255,0.8)] border-2 border-[#7B2FFF]"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[24px]">format_size</span>
+<button class="w-8 h-8 rounded-full ml-2 relative overflow-hidden border-2 border-white/20">
+<div class="absolute inset-0" style="background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);"></div>
+</button>
+</div>
+<button class="w-full py-4 rounded-xl font-h2 text-white bg-gradient-to-r from-[#1E90FF] to-[#7B2FFF] shadow-[0_0_20px_rgba(30,144,255,0.3)] active:scale-[0.98] transition-transform flex items-center justify-center space-x-2">
+<span class="material-symbols-outlined">add_box</span>
+<span>Add to Video</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Suppressed intentionally as per rules for transactional/task-focused overlay, but user requested 'SCREEN 11'. Nav is omitted due to 'Task-Focused: Any sub-page featuring a "Close" or "Back" action' rule. ) -->
+</body></html>
